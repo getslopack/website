@@ -1,0 +1,258 @@
+:root {
+  --ink: #111111;
+  --muted: #6a6a6a;
+  --faint: #8a8a8a;
+  --line: #e6e6e6;
+  --bg: #ffffff;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+img {
+  -webkit-user-drag: none;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: max(20px, env(safe-area-inset-top)) max(28px, env(safe-area-inset-right)) 0 max(28px, env(safe-area-inset-left));
+}
+
+.brand {
+  display: block;
+  line-height: 0;
+  border-radius: 8px;
+}
+
+.brand img {
+  display: block;
+  height: 34px;
+  width: auto;
+}
+
+nav a {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.011em;
+  text-decoration: none;
+}
+
+main {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  padding: clamp(16px, 3vh, 40px) 24px 0;
+}
+
+main > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.art {
+  width: min(420px, 86vw);
+  height: auto;
+}
+
+h1 {
+  margin: clamp(22px, 3vh, 36px) 0 0;
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.038em;
+  line-height: 1.04;
+}
+
+@supports (font-size: 1cqi) {
+  h1 {
+    /* Longest line is "not abandoned." Keep it on one line. */
+    font-size: clamp(2.25rem, 12.6cqi, 4.5rem);
+  }
+}
+
+.lede {
+  margin: 16px 0 0;
+  max-width: min(34rem, 100%);
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.install {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 28px;
+  padding: 5px 5px 5px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+}
+
+.install code {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: nowrap;
+  user-select: all;
+}
+
+.install code::-webkit-scrollbar {
+  display: none;
+}
+
+#copy {
+  flex: none;
+  min-width: 88px;
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 560;
+  letter-spacing: -0.011em;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: transform 160ms var(--ease-out);
+}
+
+#copy:active {
+  transform: scale(0.97);
+}
+
+.fine {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+footer {
+  padding: 48px max(24px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  color: var(--faint);
+  font-size: 13px;
+  text-align: center;
+}
+
+footer a {
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  nav a:hover {
+    opacity: 0.55;
+  }
+
+  #copy:hover {
+    background: #2a2a2a;
+  }
+
+  footer a:hover {
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 680px) {
+  header {
+    padding-right: max(20px, env(safe-area-inset-right));
+    padding-left: max(20px, env(safe-area-inset-left));
+  }
+
+  main {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .brand img {
+    height: 30px;
+  }
+
+  h1 {
+    margin-top: 24px;
+    letter-spacing: -0.03em;
+  }
+
+  .lede {
+    font-size: 16px;
+  }
+
+  .install {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    border-radius: 18px;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .install code {
+    display: block;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  #copy {
+    width: 100%;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #copy {
+    transition: none;
+  }
+}
